@@ -51,6 +51,10 @@ When `n` is `1`, then only the closest feature point is used. When `n` is `2`, t
 
 The value of `n` is an integer value greater than `0`. Naturally, the larger that `n` is, the more feature points, and thus regions, must be generated for each query. Because of this, the suggested range for `n` is `[1, 5]`.
 
+### Seed
+
+The `seed` parameter is used to seed the normally-distributed PRNGs that generate feature point locations.
+
 ## References
 
 1. Worley, Steven. [A Cellular Texture Basis Function](http://www.rhythmiccanvas.com/research/papers/worley.pdf).
