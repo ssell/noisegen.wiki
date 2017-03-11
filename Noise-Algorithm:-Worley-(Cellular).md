@@ -1,3 +1,25 @@
+**Table of Contents**
+
+[Implementation Overview](#implementation-overview)
+
+... [Determining the Region](#determining-the-region)
+
+... [Visiting Neighbors](#visiting-neighbors)
+
+... [Final Value](#final-value)
+
+[Noise Parameters](#noise-parameters)
+
+... [Region Dimension](#region-dimension)
+
+... [Feature Density](#feature-density)
+
+... [Closest Points](#closest-points)
+
+... [Seed](#seed)
+
+[References](#references)
+
 ## Implementation Overview
 
 Worley Noise divides the data set into uniformly spaced square/cube regions. For each region, a number of feature points are generated and individually/randomly place. The distance to these feature points is what determines the noise value at a given point. 
@@ -12,7 +34,22 @@ When a coordinate is queried, the following steps are taken:
 
 In step 4 we know when there can be no closer points due to regions being uniformly sized and distant from each other. For example, if our nearest point is `5` units away, and the nearest unchecked region is `10` units away, there can clearly be no feature points within it that could be closer.
 
-## Generator Parameters
+### Determining the Region
+
+The noise space is divided into equal-sized squares known as a region. Each region has a length and width defined by the `region dimension` property. To determine the region coordinates in which our queried point resides, we simply do:
+
+    regionX = integer(posX / regionDimension);
+    regionY = integer(posY / regionDimension);
+
+Using the region coordinates we can now generate a unique, and reproducible, id value. This value is created using what is known as a pairing function. Specifically, the Cantor Pair function is employed. 
+
+For information and examples of pairing functions please [see this fiddle](https://jsfiddle.net/ssell/5smy3qg6/).
+
+### Visiting Neighbors
+
+### Final Value
+
+## Noise Parameters
 
 ### Region Dimension
 
