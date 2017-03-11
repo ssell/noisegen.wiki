@@ -47,7 +47,19 @@ For information and examples of pairing functions please [see this fiddle](https
 
 ### Visiting Neighbors
 
+A key step of the algorithm is to visit neighboring regions to determine if any closer feature points reside within them.
+
+The naive way to achieve this is to simply visit a box, or some other set shape, around the region. But this does not take into account different values of `n` or if neighboring regions (due to density properties) have little or no feature points within them.
+
+In order to visit neighboring regions in a flexible manner, we make use of a custom [Radius Sampling](https://jsfiddle.net/ssell/b2q98e4L/) algorithm. Using this, we can visit neighbors in an outwardly extending circle until a sufficient number of feature points have been discovered.
+
 ### Final Value
+
+The final output value is simply the squared distance of the `n`th nearest feature point to the queried pixel. 
+
+This allows for different effects from the same algorithm, without adding any additional computational overhead.
+
+Future revisions may allow for additional output customizations.
 
 ## Noise Parameters
 
