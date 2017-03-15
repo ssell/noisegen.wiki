@@ -10,6 +10,7 @@ As always, [http://nightly.noisegen.io/](http://nightly.noisegen.io/) will be up
 1. Implement Mersenne Twisters. ([Issue #8](https://github.com/ssell/noisegen/issues/18)/[Issue #9](https://github.com/ssell/noisegen/issues/9))
 1. Implement Wavelet noise. ([Issue #3](https://github.com/ssell/noisegen/issues/3))
 1. Better template/example system. Expand to include noise properties (which already exist as a single string).
+1. Custom noise value functions.
 1. Mobile support.
 
 Along the way of course will be bug fixes, performance improvements, cleaning, etc.
